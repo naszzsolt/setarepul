@@ -205,8 +205,8 @@ footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 <div class="btns"><a class="btn btn-p" href="#esemenyek">Események és albumok</a></div>
 </div>
 <div class="pics">
-<figure class="capfig"><img src="kepek/klubelet/elso-repules-utan.jpg" alt="Első repülés után" loading="lazy"><figcaption>Első repülés után</figcaption></figure>
-<figure class="capfig"><img src="kepek/klubelet/avatas-kozben.jpg" alt="Avatás közben" loading="lazy"><figcaption>Avatás közben</figcaption></figure>
+<figure class="capfig"><img src="kepek/foto30.jpg" alt="Felfűtés: a ballon töltése" loading="lazy"><figcaption>Felfűtés a ballonos találkozón</figcaption></figure>
+<figure class="capfig"><img src="kepek/foto13.jpg" alt="Közös fotó a helikopter előtt" loading="lazy"><figcaption>Közös fotó a helikopter előtt</figcaption></figure>
 <figure class="capfig"><img src="kepek/foto29.jpg" alt="Sok ballon kis helyen" loading="lazy"><figcaption>Sok ballon kis helyen</figcaption></figure>
 </div>
 </section>
@@ -215,7 +215,7 @@ footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 <section id="esemenyek" class="wrap sec" style="gap:24px">
 <div class="intro"><h2>Események</h2><p class="muted">Ballonos találkozók és klubesemények a régi honlap krónikájából. Válasszon egy albumot.</p></div>
 <div class="albums"></div>
-<p class="note">Az 1999-es események képeinek nagy méretű változata nem került fel annak idején a honlapra, ezekből csak a kis előnézeti képek maradtak meg – ezért kissé elmosódottak. A zárt albumok jelszóval nyithatók meg.</p>
+<p class="note">A zárt albumok jelszóval nyithatók meg.</p>
 </section>
 
 <section id="erdekessegek" class="wrap sec">
@@ -342,15 +342,12 @@ footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
   lb.addEventListener('touchend',function(e){if(sx===null)return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) step(dx<0?1:-1); sx=null;});
 
   /* ---------- Események / albumok ---------- */
-  function seq(dir,n,dups){var a=[];for(var i=1;i<=n;i++){var d=dups&&dups[i]; a.push(d?{src:'kepek/'+d+'.jpg',small:false}:{src:'kepek/esemenyek/'+dir+'/'+(i<10?'0':'')+i+'.jpg',small:true});}return a;}
   var SMALL='csak kis méretben maradt fenn';
   var PUBLIC=[
-    {id:'balatonkiliti',title:'Balatonkiliti',date:'1999',items:seq('balatonkiliti',25,{1:'foto29',4:'foto28',11:'foto30',12:'foto31',13:'foto32',16:'foto33'})},
-    {id:'szekszard',title:'Szekszárd kupa',date:'1999',items:seq('szekszard',17)},
-    {id:'tiszaujvaros',title:'Tiszaújváros',date:'ballonos találkozó',items:seq('tiszaujvaros',12,{8:'foto18'})}
+    {id:'balatonkiliti',title:'Balatonkiliti',date:'1999',items:['foto29','foto28','foto30','foto31','foto32','foto33'].map(function(f){return {src:'kepek/'+f+'.jpg',small:false};})}
   ];
   var LOCKED=[
-    {id:'david',title:'Baráti összejövetel',date:'2006. június 10.',n:137},
+    {id:'david',title:'Baráti összejövetel',date:'2006. június 10.',n:112},
     {id:'tiszapuspoki',title:'Tiszapüspöki',date:'2006. július 1.',n:29}
   ];
   var albBox=document.querySelector('.albums'), album=document.getElementById('album'),
